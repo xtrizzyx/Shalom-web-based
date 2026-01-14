@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Radio - Shalom Suriname</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar will be loaded here dynamically -->
+    <div id="navbar-container"></div>
+
+    <!-- Live Radio Section -->
+    <section class="py-5">
+        <div class="container">
+            <h1 class="text-center mb-5">Listen Live</h1>
+            
+            <div class="row g-4">
+                <!-- Shalom FM -->
+                <div class="col-lg-4">
+                    <div class="card radio-player-card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-music-note-beamed"></i> Shalom FM</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="radio-visual mb-3" id="visual-fm">
+                                <div class="pulse-animation"></div>
+                            </div>
+                            <p class="text-muted now-playing" id="nowPlaying-fm">Now Playing: Your Favorite Hits</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success btn-lg play-btn" id="playBtn-fm" data-station="fm">
+                                    <i class="bi bi-play-fill"></i> Play
+                                </button>
+                            </div>
+                            <div class="mt-3">
+                                <label for="volumeFM" class="form-label">
+                                    Volume: <span id="volumeValueFM">70</span>%
+                                </label>
+                                <input type="range" class="form-range" id="volumeFM" min="0" max="100" value="70">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shalom News -->
+                <div class="col-lg-4">
+                    <div class="card radio-player-card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-newspaper"></i> Shalom News</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="radio-visual mb-3" id="visual-news">
+                                <div class="pulse-animation"></div>
+                            </div>
+                            <p class="text-muted now-playing" id="nowPlaying-news">Now Playing: Latest News Updates</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success btn-lg play-btn" id="playBtn-news" data-station="news">
+                                    <i class="bi bi-play-fill"></i> Play
+                                </button>
+                            </div>
+                            <div class="mt-3">
+                                <label for="volumeNews" class="form-label">
+                                    Volume: <span id="volumeValueNews">70</span>%
+                                </label>
+                                <input type="range" class="form-range" id="volumeNews" min="0" max="100" value="70">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shalom Gospel -->
+                <div class="col-lg-4">
+                    <div class="card radio-player-card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-heart"></i> Shalom Gospel</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="radio-visual mb-3" id="visual-gospel">
+                                <div class="pulse-animation"></div>
+                            </div>
+                            <p class="text-muted now-playing" id="nowPlaying-gospel">Now Playing: Inspirational Gospel</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success btn-lg play-btn" id="playBtn-gospel" data-station="gospel">
+                                    <i class="bi bi-play-fill"></i> Play
+                                </button>
+                            </div>
+                            <div class="mt-3">
+                                <label for="volumeGospel" class="form-label">
+                                    Volume: <span id="volumeValueGospel">70</span>%
+                                </label>
+                                <input type="range" class="form-range" id="volumeGospel" min="0" max="100" value="70">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Section -->
+            <div class="row mt-5">
+                <div class="col-lg-12">
+                    <h2 class="mb-4">Today's Schedule</h2>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th><i class="bi bi-clock"></i> Time</th>
+                                    <th><i class="bi bi-broadcast"></i> Program</th>
+                                    <th><i class="bi bi-radio"></i> Station</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>06:00 - 09:00</td>
+                                    <td>Morning Show</td>
+                                    <td><span class="badge bg-primary">Shalom FM</span></td>
+                                </tr>
+                                <tr>
+                                    <td>09:00 - 12:00</td>
+                                    <td>Music Mix</td>
+                                    <td><span class="badge bg-primary">Shalom FM</span></td>
+                                </tr>
+                                <tr>
+                                    <td>12:00 - 15:00</td>
+                                    <td>Afternoon Vibes</td>
+                                    <td><span class="badge bg-primary">Shalom FM</span></td>
+                                </tr>
+                                <tr>
+                                    <td>07:00 - 08:00</td>
+                                    <td>News Bulletin</td>
+                                    <td><span class="badge bg-info">Shalom News</span></td>
+                                </tr>
+                                <tr>
+                                    <td>12:00 - 13:00</td>
+                                    <td>Midday Report</td>
+                                    <td><span class="badge bg-info">Shalom News</span></td>
+                                </tr>
+                                <tr>
+                                    <td>18:00 - 19:00</td>
+                                    <td>Evening News</td>
+                                    <td><span class="badge bg-info">Shalom News</span></td>
+                                </tr>
+                                <tr>
+                                    <td>08:00 - 10:00</td>
+                                    <td>Morning Worship</td>
+                                    <td><span class="badge bg-danger">Shalom Gospel</span></td>
+                                </tr>
+                                <tr>
+                                    <td>14:00 - 16:00</td>
+                                    <td>Gospel Hour</td>
+                                    <td><span class="badge bg-danger">Shalom Gospel</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-broadcast"></i> Shalom Suriname</h5>
+                    <p>Your premier radio stations in Suriname</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="text-white-50">Home</a></li>
+                        <li><a href="live-radio.html" class="text-white-50">Live Radio</a></li>
+                        <li><a href="contact.html" class="text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Shalom Suriname. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Load navbar dynamically -->
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            });
+    </script>
+
+    <!-- Radio Player Functionality -->
+    <script>
+        // Audio players storage
+        const audioPlayers = {
+            fm: null,
+            news: null,
+            gospel: null
+        };
+
+        // Station stream URLs (Replace these with your actual stream URLs)
+        const streamURLs = {
+            fm: 'https://stream.zeno.fm/your-fm-stream-url',
+            news: 'https://stream.zeno.fm/your-news-stream-url',
+            gospel: 'https://stream.zeno.fm/your-gospel-stream-url'
+        };
+
+        // Initialize audio players
+        function initAudioPlayer(station) {
+            if (!audioPlayers[station]) {
+                audioPlayers[station] = new Audio();
+                audioPlayers[station].preload = 'none';
+                // audioPlayers[station].src = streamURLs[station]; // Uncomment when you have real URLs
+                audioPlayers[station].volume = 0.7;
+            }
+            return audioPlayers[station];
+        }
+
+        // Play/Stop functionality
+        document.querySelectorAll('.play-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const station = this.dataset.station;
+                const audio = initAudioPlayer(station);
+                const visual = document.getElementById(`visual-${station}`);
+                const nowPlaying = document.getElementById(`nowPlaying-${station}`);
+
+                if (this.classList.contains('playing')) {
+                    // Stop playing
+                    audio.pause();
+                    audio.currentTime = 0;
+                    
+                    this.classList.remove('playing', 'btn-danger');
+                    this.classList.add('btn-success');
+                    this.innerHTML = '<i class="bi bi-play-fill"></i> Play';
+                    
+                    visual.classList.remove('playing');
+                    
+                    // Reset now playing text
+                    const defaultTexts = {
+                        fm: 'Now Playing: Your Favorite Hits',
+                        news: 'Now Playing: Latest News Updates',
+                        gospel: 'Now Playing: Inspirational Gospel'
+                    };
+                    nowPlaying.textContent = defaultTexts[station];
+                    
+                    console.log(`Stopped ${station} station`);
+                } else {
+                    // Stop all other players first
+                    document.querySelectorAll('.play-btn').forEach(btn => {
+                        if (btn.classList.contains('playing') && btn !== this) {
+                            const otherStation = btn.dataset.station;
+                            const otherAudio = audioPlayers[otherStation];
+                            if (otherAudio) {
+                                otherAudio.pause();
+                                otherAudio.currentTime = 0;
+                            }
+                            
+                            btn.classList.remove('playing', 'btn-danger');
+                            btn.classList.add('btn-success');
+                            btn.innerHTML = '<i class="bi bi-play-fill"></i> Play';
+                            
+                            const otherVisual = document.getElementById(`visual-${otherStation}`);
+                            otherVisual.classList.remove('playing');
+                        }
+                    });
+
+                    // Start playing
+                    this.classList.add('playing', 'btn-danger');
+                    this.classList.remove('btn-success');
+                    this.innerHTML = '<i class="bi bi-stop-fill"></i> Stop';
+                    
+                    visual.classList.add('playing');
+                    nowPlaying.innerHTML = '<i class="bi bi-broadcast"></i> LIVE - Broadcasting Now...';
+                    
+                    // Simulate audio playback (uncomment when you have real URLs)
+                    // audio.play().catch(err => {
+                    //     console.error('Error playing audio:', err);
+                    //     alert('Unable to play stream. Please check the stream URL.');
+                    // });
+                    
+                    console.log(`Playing ${station} station`);
+                    showNotification(`Now playing: ${station.toUpperCase()} Radio`, 'success');
+                }
+            });
+        });
+
+        // Volume controls
+        ['FM', 'News', 'Gospel'].forEach(station => {
+            const slider = document.getElementById(`volume${station}`);
+            const valueDisplay = document.getElementById(`volumeValue${station}`);
+            const stationKey = station.toLowerCase();
+
+            slider.addEventListener('input', function() {
+                const volume = this.value;
+                valueDisplay.textContent = volume;
+                
+                // Update audio volume if player exists
+                if (audioPlayers[stationKey]) {
+                    audioPlayers[stationKey].volume = volume / 100;
+                }
+                
+                console.log(`${station} volume set to: ${volume}%`);
+            });
+        });
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3`;
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.minWidth = '300px';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+
+        // Add CSS for playing animation
+        const style = document.createElement('style');
+        style.textContent = `
+            .radio-visual.playing .pulse-animation {
+                animation: pulse 1s infinite, colorChange 3s infinite;
+            }
+
+            @keyframes colorChange {
+                0%, 100% { background: rgba(255, 255, 255, 0.3); }
+                50% { background: rgba(25, 135, 84, 0.5); }
+            }
+
+            .now-playing {
+                min-height: 24px;
+                transition: all 0.3s ease;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Log on page load
+        console.log('%c 🎵 Live Radio Player Loaded ', 'background: #0d6efd; color: white; font-size: 14px; padding: 5px 10px; border-radius: 3px;');
+        console.log('Click any Play button to start streaming!');
+        console.log('Note: Add real stream URLs in the streamURLs object for actual audio playback.');
+    </script>
+</body>
+</html>

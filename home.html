@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Shalom Suriname</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar will be loaded here dynamically -->
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Welcome to Shalom Suriname</h1>
+                    <p class="lead mb-4">Experience the best radio stations in Suriname. Broadcasting quality content 24/7.</p>
+                    <a href="live-radio.html" class="btn btn-primary btn-lg">
+                        <i class="bi bi-play-circle"></i> Listen Live
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://via.placeholder.com/500x400" alt="Radio" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Stations -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Radio Stations</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card station-card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-music-note-beamed station-icon"></i>
+                            <h5 class="card-title">Shalom FM</h5>
+                            <p class="card-text">Your favorite music hits all day long</p>
+                            <span class="badge bg-success">Live Now</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card station-card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-newspaper station-icon"></i>
+                            <h5 class="card-title">Shalom News</h5>
+                            <p class="card-text">Latest news and updates from Suriname</p>
+                            <span class="badge bg-success">Live Now</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card station-card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-heart station-icon"></i>
+                            <h5 class="card-title">Shalom Gospel</h5>
+                            <p class="card-text">Inspirational gospel music and messages</p>
+                            <span class="badge bg-success">Live Now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">About Shalom Suriname</h2>
+                    <p class="lead">Shalom Suriname is dedicated to bringing you the best radio experience in Suriname. We broadcast a variety of content including music, news, talk shows, and more. Our mission is to inform, entertain, and inspire our listeners across the nation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-broadcast"></i> Shalom Suriname</h5>
+                    <p>Your premier radio stations in Suriname</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="text-white-50">Home</a></li>
+                        <li><a href="live-radio.html" class="text-white-50">Live Radio</a></li>
+                        <li><a href="contact.html" class="text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Shalom Suriname. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Load navbar dynamically -->
+    <script>
+        // Load navbar
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            });
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

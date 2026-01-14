@@ -1,0 +1,100 @@
+<!-- Navigation Bar Component -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand" href="home.html" onclick="refreshAndRedirect(event, 'home.html')">
+            <i class="bi bi-broadcast"></i> Shalom Suriname
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="home.html" data-page="home">
+                        <i class="bi bi-house-door"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="live-radio.html" data-page="live-radio">
+                        <i class="bi bi-broadcast-pin"></i> Live Radio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="videos.html" data-page="videos">
+                        <i class="bi bi-play-btn"></i> Videos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html" data-page="contact">
+                        <i class="bi bi-envelope"></i> Contact
+                    </a>
+                </li>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script>
+// Function to refresh and redirect to homepage
+function refreshAndRedirect(event, url) {
+    event.preventDefault();
+    
+    // Force reload and redirect to home page
+    window.location.href = url;
+    window.location.reload();
+}
+
+// Set active navigation link based on current page
+function setActiveNavLink() {
+    // Get current page name
+    const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+    
+    // Remove 'active' class from all nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+    });
+    
+    // Add 'active' class to current page link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkPage = link.getAttribute('href');
+        if (linkPage === currentPage || 
+            (currentPage === 'index.html' && linkPage === 'home.html') ||
+            (currentPage === '' && linkPage === 'home.html')) {
+            link.classList.add('active');
+        }
+    });
+}
+
+// Initialize active link when page loads
+document.addEventListener('DOMContentLoaded', setActiveNavLink);
+
+// Navbar scroll effect - add shadow on scroll
+let lastScrollPosition = 0;
+const navbar = document.getElementById('mainNavbar');
+
+window.addEventListener('scroll', () => {
+    const currentScrollPosition = window.pageYOffset;
+    
+    if (currentScrollPosition > 50) {
+        navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+        navbar.style.transition = 'box-shadow 0.3s ease';
+    } else {
+        navbar.style.boxShadow = 'none';
+    }
+    
+    lastScrollPosition = currentScrollPosition;
+});
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        const navbarCollapse = document.getElementById('navbarNav');
+        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+            toggle: false
+        });
+        bsCollapse.hide();
+    });
+});
+</script>
